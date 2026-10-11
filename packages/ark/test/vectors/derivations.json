@@ -1,0 +1,122 @@
+{
+  "keys": {
+    "server": "03ba2e2f1ed3c743e25a94a33e5f4a728d281c053b529f97a97e5e6b89fd32a68a",
+    "emulator": "031173f7c3e251eb4435b0e23f41220db5b00d46989fa869a42505fdabf8c8f773",
+    "delegate": "02a36ca4d8ef9606bbefac050ce75c524a4c69767cc33bb2a88fb24391019ba6b8"
+  },
+  "stewards": [
+    "02750eb48fc401af0256dfb1faf3f8b44154cd0a58c5faf0d0ac0cd926fa295b68",
+    "02f6500a6843f0e4086f3c882bca281f5f1c5a285df41c1d681bd2501c90517931",
+    "0370a8af6bc7158ba67028e647aac7a60a0f2f8cb81a939e4d633b3aed09ddf0f5"
+  ],
+  "pairs": {
+    "12": "7558e35c1e3eac4161785e6e8e9bbc1274c24dcf032827f41faf85a9c61d5156",
+    "01": "8b6854dacad8f0fdd9f9d8ae36c7beb7592d1b452a67f4f7b2a25b5af4416d34",
+    "02": "d06a89888854df593b8aa631ac5d9828cd347f4f2c1eab48a67ffc40ae1d9f79"
+  },
+  "cases": [
+    {
+      "name": "treasury",
+      "kind": "treasury",
+      "args": {
+        "pair01": "8b6854dacad8f0fdd9f9d8ae36c7beb7592d1b452a67f4f7b2a25b5af4416d34",
+        "pair02": "d06a89888854df593b8aa631ac5d9828cd347f4f2c1eab48a67ffc40ae1d9f79",
+        "pair12": "7558e35c1e3eac4161785e6e8e9bbc1274c24dcf032827f41faf85a9c61d5156",
+        "exitDelay": "020040",
+        "renewalWindow": "805101",
+        "maxFee": "f401"
+      },
+      "expected": {
+        "artifactIds": {
+          "treasury": "256efbe923c61565bdb45f0f44b6f7d05ce64b0b6e61cf936c322d3edf444472"
+        },
+        "pkScript": "5120c35d979b8b4a8fb1b000c1d5ca54bd7aa67f6722126054459b423aba02cf8187",
+        "tapscripts": [
+          "03020040b275208b6854dacad8f0fdd9f9d8ae36c7beb7592d1b452a67f4f7b2a25b5af4416d34ac",
+          "03020040b27520d06a89888854df593b8aa631ac5d9828cd347f4f2c1eab48a67ffc40ae1d9f79ac",
+          "03020040b275207558e35c1e3eac4161785e6e8e9bbc1274c24dcf032827f41faf85a9c61d5156ac",
+          "20ba2e2f1ed3c743e25a94a33e5f4a728d281c053b529f97a97e5e6b89fd32a68aad20d522002a96d90747e7ecebb82bf1a0af76b0320a13e94d05303ea047a353ae9eac",
+          "20ba2e2f1ed3c743e25a94a33e5f4a728d281c053b529f97a97e5e6b89fd32a68aad20bafb978d0335800a89fc1544fd1fad36cee4ba75b127942b0778a9ea4a2aa81eac",
+          "20ba2e2f1ed3c743e25a94a33e5f4a728d281c053b529f97a97e5e6b89fd32a68aad2082a7f43144af8ca79ad0c4b5a42db9f125f335ce36cc78c40fe15e89b9a59019ac",
+          "20ba2e2f1ed3c743e25a94a33e5f4a728d281c053b529f97a97e5e6b89fd32a68aad20762006d84decd1a73f20f165b382b0080b7e0541ba0889fdc3cc63f3ea4e16e3ac"
+        ],
+        "templateId": "df653b4ed9f1ce6c253b982bd2e851c820c3823691641efde9f23dd6ad2df660"
+      }
+    },
+    {
+      "name": "escrow",
+      "kind": "escrow",
+      "args": {
+        "payer": "4c903d7ddfe57d6d55e0171fa2cb0a2d0ff06d23eea861aacf4d741427f4fcde",
+        "provider": "183df687c9fce321602a723044661980bb2fc2dd72ee413c037ffc992d0789b5",
+        "providerProgram": "0271acb3ff85da34cd166d7a49bbc34352687120fba3f9fe49e2ab6687401db4",
+        "treasuryProgram": "291eb2cf6ac38e473a70b39cd0b57b4b8d763096beb45885f48f28d7c23449d7",
+        "escrowId": "3181a4bb83ef3faefd43ba9d8639fbb5c97c61f4843b62516a77e45fb597d70c",
+        "timeoutAt": "c041ca6a",
+        "exitDelay": "020040",
+        "pair01": "8b6854dacad8f0fdd9f9d8ae36c7beb7592d1b452a67f4f7b2a25b5af4416d34",
+        "pair02": "d06a89888854df593b8aa631ac5d9828cd347f4f2c1eab48a67ffc40ae1d9f79",
+        "pair12": "7558e35c1e3eac4161785e6e8e9bbc1274c24dcf032827f41faf85a9c61d5156"
+      },
+      "expected": {
+        "artifactIds": {
+          "escrow": "1ee05ced6a9754c4a7c38d82ef9e461bd9b9695f568d374d9e94967a0f1bdaf9"
+        },
+        "pkScript": "51204744889881c50424ea38153e2c0c495763b010ffdb73085109bfb15e570084ba",
+        "tapscripts": [
+          "03020040b275208b6854dacad8f0fdd9f9d8ae36c7beb7592d1b452a67f4f7b2a25b5af4416d34ac",
+          "03020040b27520d06a89888854df593b8aa631ac5d9828cd347f4f2c1eab48a67ffc40ae1d9f79ac",
+          "03020040b275207558e35c1e3eac4161785e6e8e9bbc1274c24dcf032827f41faf85a9c61d5156ac",
+          "20ba2e2f1ed3c743e25a94a33e5f4a728d281c053b529f97a97e5e6b89fd32a68aad20c0068128c906c836cb49458826594f24e9280465ff80d142c3ff4f2a0e5cc1a7ac",
+          "04c041ca6ab17520ba2e2f1ed3c743e25a94a33e5f4a728d281c053b529f97a97e5e6b89fd32a68aad208caa75c17df05eef67a64ab3d9abc54038b5f6e00cbc729d7557cbea165fcb63ac"
+        ],
+        "templateId": "330117c92e45874a00ef83f8a353198887ee4e0ac31b86a173890f127094d108"
+      }
+    },
+    {
+      "name": "wallet",
+      "kind": "wallet",
+      "args": {
+        "owner": "024e8c41eb71545aa46ee975fffb1d310b0d51e12eb168297c69d843e49d69d8ae",
+        "exitDelay": "020040",
+        "renewalWindow": "805101",
+        "maxFee": "f401"
+      },
+      "expected": {
+        "artifactIds": {
+          "wallet": "e9ba63a5c1c6782e12c63dc6415f30c5a039488d39e21314c3471252bc8bfaed"
+        },
+        "pkScript": "51201ac807b9b5baa4dc66e8daa18a305d29b443d7921db5c9dce9a5e84f9174be54",
+        "tapscripts": [
+          "03020040b275204e8c41eb71545aa46ee975fffb1d310b0d51e12eb168297c69d843e49d69d8aeac",
+          "20ba2e2f1ed3c743e25a94a33e5f4a728d281c053b529f97a97e5e6b89fd32a68aad20d522002a96d90747e7ecebb82bf1a0af76b0320a13e94d05303ea047a353ae9eac",
+          "20ba2e2f1ed3c743e25a94a33e5f4a728d281c053b529f97a97e5e6b89fd32a68aad20fa8b75703d31996fc8b838f81707cc39dfddc144fd5fc3b81de8874a1f536b95ac",
+          "20ba2e2f1ed3c743e25a94a33e5f4a728d281c053b529f97a97e5e6b89fd32a68aad20aea5b37934f95c6220bddcf628f997482fb1110fefa84ff54e76c18fd3dd3c3fac"
+        ],
+        "templateId": "c53ceecdb17ab72535cbb04783259ab6a0214671afbc5374d3e268d84af7f43f"
+      }
+    },
+    {
+      "name": "boarding",
+      "kind": "boarding",
+      "args": {
+        "owner": "024e8c41eb71545aa46ee975fffb1d310b0d51e12eb168297c69d843e49d69d8ae",
+        "boardingExitDelay": "040040",
+        "renewalProgram": "1ac807b9b5baa4dc66e8daa18a305d29b443d7921db5c9dce9a5e84f9174be54",
+        "maxFee": "f401"
+      },
+      "expected": {
+        "artifactIds": {
+          "wallet": "e9ba63a5c1c6782e12c63dc6415f30c5a039488d39e21314c3471252bc8bfaed"
+        },
+        "pkScript": "51206583dad18f214b2e2c5663791cee44538d7c793c787500f8cdec61cb038ad0fa",
+        "tapscripts": [
+          "204e8c41eb71545aa46ee975fffb1d310b0d51e12eb168297c69d843e49d69d8aead20ba2e2f1ed3c743e25a94a33e5f4a728d281c053b529f97a97e5e6b89fd32a68aac",
+          "03040040b275204e8c41eb71545aa46ee975fffb1d310b0d51e12eb168297c69d843e49d69d8aeac",
+          "20ba2e2f1ed3c743e25a94a33e5f4a728d281c053b529f97a97e5e6b89fd32a68aad204a0b9c5b41ef99b92cf23d82b7f666de6aa4ee98e9daf750188eb9482ca4867fac"
+        ],
+        "templateId": "da46a92a72398c99e8d4e0592bb082aeaae26b4432c69195f55bca1cfaa61f1d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzz Pool · Fund the AI commons</title>
+<style>
+@font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+:root {
+  --bg: #fff9ec; --surface: #ffffff; --ink: #17140d; --ink-2: #4a4234; --muted: #6b6250;
+  --line: #eadfc4; --line-soft: #f1e8d2; --honey: #ffc22e; --amber: #c9820a; --link: #8a5a00; --wax: #fff1cc;
+  --inverse: #17140d; --on-inverse: #fff9ec; --on-inverse-2: #cfc4aa;
+  --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "Figtree", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --hex: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14110a; --surface: #1e1a12; --ink: #fff9ec; --ink-2: #e6dcc2; --muted: #b5aa90;
+    --line: #3a3427; --line-soft: #2a251b; --amber: #e0a030; --link: #ffc22e; --wax: #2a2312;
+    --inverse: #0b0905; --on-inverse: #fff9ec; --on-inverse-2: #cfc4aa;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--body); }
+a { color: var(--ink); }
+a:hover { color: var(--link); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+header.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand b { font: 800 26px/1 var(--display); letter-spacing: -0.03em; }
+nav.main { display: flex; flex-wrap: wrap; gap: 0 24px; font-weight: 600; }
+nav.main a { padding: 12px 0; text-decoration: none; color: var(--ink-2); }
+nav.main a[aria-current="page"] { color: var(--ink); border-bottom: 3px solid var(--honey); }
+h1 { font: 800 clamp(52px, 9vw, 108px)/0.92 var(--display); letter-spacing: -0.05em; margin: 0; }
+.lead { max-width: 720px; margin: 22px 0 0; font-size: 21px; line-height: 1.5; color: var(--ink-2); }
+.hero { padding-top: 64px; padding-bottom: 40px; }
+h1 em { font-style: normal; background: linear-gradient(transparent 58%, var(--honey) 58%, var(--honey) 92%, transparent 92%); padding: 0 0.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; font-weight: 700; color: var(--ink-2); }
+.eyebrow::before { content: ""; flex: none; width: 16px; height: 18px; clip-path: var(--hex); background: var(--honey); }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+section.band { padding-top: 72px; }
+.section-head { max-width: 860px; margin-bottom: 28px; }
+.section-head h2 { margin: 0; font: 800 clamp(34px, 5vw, 54px)/1.02 var(--display); letter-spacing: -0.035em; text-wrap: balance; }
+.section-head p { margin: 16px 0 0; font-size: 19px; color: var(--ink-2); }
+.roles { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.role { display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); }
+.role .who { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+.role h3 { margin: 0; font: 800 25px/1.1 var(--display); letter-spacing: -0.015em; }
+.role p { margin: 0; color: var(--ink-2); }
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+ol.steps li { display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 24px; background: var(--inverse); color: var(--on-inverse); }
+ol.steps .num { width: 46px; height: 53px; clip-path: var(--hex); background: var(--honey); color: #17140d; display: flex; align-items: center; justify-content: center; font: 800 22px var(--display); }
+ol.steps h3 { margin: 6px 0 0; font: 800 24px/1.1 var(--display); color: var(--honey); }
+ol.steps p { margin: 0; color: var(--on-inverse-2); }
+.stats { display: flex; flex-wrap: wrap; gap: 16px 48px; margin-top: 28px; }
+.stat b { display: block; font: 800 44px/1.05 var(--display); letter-spacing: -0.03em; }
+.stat span { color: var(--muted); }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin: 8px 0 20px; }
+.search { flex: 1 1 280px; max-width: 460px; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); }
+.search input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; color: var(--ink); outline: none; }
+.search:focus-within { border-color: var(--amber); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: 700 15px var(--body); cursor: pointer; }
+.pill[aria-pressed="true"] { background: var(--ink); color: var(--honey); }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+.card { display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 28px; background: var(--surface); border: 1px solid var(--line); }
+.card .head { display: flex; align-items: center; gap: 16px; }
+.mark { flex: none; width: 60px; height: 69px; clip-path: var(--hex); background: var(--honey); color: #17140d; display: flex; align-items: center; justify-content: center; font: 800 22px var(--display); }
+.card h2 { margin: 0; font: 800 30px/1.05 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.purpose { color: var(--ink-2); font-size: 15px; }
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.balance { font: 800 48px/1 var(--display); letter-spacing: -0.04em; }
+.balance small { font-size: 20px; font-weight: 600; letter-spacing: 0; }
+.chip { padding: 5px 12px; border-radius: 999px; background: var(--honey); color: #17140d; font-size: 14px; font-weight: 700; }
+.chip.quiet { background: var(--line-soft); color: var(--ink); }
+.chip.stop { background: transparent; border: 1.5px solid var(--ink); color: var(--ink); }
+.bar { display: flex; gap: 3px; height: 14px; border-radius: 999px; overflow: hidden; background: var(--line-soft); }
+.bar span:nth-child(1) { background: var(--honey); }
+.bar span:nth-child(2) { background: var(--amber); }
+.bar span:nth-child(3) { background: var(--ink); }
+.flow { font-size: 14px; color: var(--muted); }
+dl.facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+dl.facts dt { font-size: 14px; color: var(--muted); }
+dl.facts dd { margin: 0; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.button { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: var(--honey); text-decoration: none; font-weight: 700; }
+.button:hover { color: var(--honey); opacity: 0.9; }
+.button.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.empty { padding: 32px; border-radius: 28px; border: 1.5px dashed var(--line); color: var(--muted); }
+section.rules { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 72px; }
+section.rules .wrap { padding-top: 56px; padding-bottom: 56px; }
+section.rules h2 { margin: 0 0 24px; font: 800 44px/1 var(--display); letter-spacing: -0.03em; }
+.three { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.panel { padding: 28px; border-radius: 24px; display: flex; flex-direction: column; gap: 12px; }
+.panel h3 { margin: 0; font: 800 26px/1.1 var(--display); }
+.panel.honey { background: var(--honey); color: #17140d; }
+.panel.plain { background: var(--bg); border: 1px solid var(--line); }
+.panel.dark { background: var(--inverse); color: var(--on-inverse); }
+.panel.dark h3 { color: var(--honey); }
+.panel.dark p { color: var(--on-inverse-2); }
+.panel p { margin: 0; }
+.bullet { display: flex; gap: 12px; }
+.bullet::before { content: ""; flex: none; width: 14px; height: 16px; margin-top: 5px; clip-path: var(--hex); background: currentColor; }
+footer { padding: 32px 0 48px; color: var(--muted); font-size: 15px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.map { margin: 0 0 20px; display: grid; gap: 12px; }
+.map .canvas { overflow-x: auto; border: 1px solid var(--line); border-radius: 24px; background: var(--bg); }
+.map svg { display: block; width: 100%; min-width: 860px; height: auto; color: var(--ink); }
+.map figcaption { color: var(--muted); font-size: 15px; max-width: 760px; }
+.m-zone { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.m-zone-ark { fill: var(--wax); stroke: var(--line); stroke-width: 1.5; }
+.m-node { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+.m-node-mesh { fill: var(--inverse); stroke: var(--honey); stroke-width: 2.5; }
+.m-gpu { fill: none; stroke: var(--on-inverse-2); stroke-width: 1.2; }
+.m-gpu-link { stroke: var(--honey); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.m-t-title { font: 700 13.5px var(--display); fill: var(--ink); }
+.m-t-sub { font: 400 11.5px var(--body); fill: var(--muted); }
+.m-t-mesh { font: 800 17px var(--display); fill: var(--honey); }
+.m-t-mesh-sub { font: 400 11.5px var(--body); fill: var(--on-inverse-2); }
+.m-t-gpu { font: 500 10px var(--mono); fill: var(--on-inverse-2); }
+.m-t-zone { font: 800 11px var(--body); letter-spacing: 0.1em; fill: var(--muted); }
+.m-t-edge { font: 600 11.5px var(--body); fill: var(--ink-2); }
+.m-t-foot { font: 600 12px var(--body); fill: var(--muted); }
+.m-msg { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+.m-money { fill: none; stroke: var(--amber); stroke-width: 3; }
+.m-head-msg { fill: var(--ink-2); }
+.m-head-money { fill: var(--amber); }
+.m-badge { fill: var(--honey); stroke: var(--ink); stroke-width: 1.5; }
+.m-t-badge { font: 800 11px var(--body); fill: #17140d; }
+ol.steps.six { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.parts-head { margin: 36px 0 16px; font: 800 30px/1.05 var(--display); letter-spacing: -0.02em; }
+@media (max-width: 520px) {
+  .card { padding: 22px; }
+  .balance { font-size: 40px; }
+  dl.facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="30" height="34" viewBox="0 0 72 80" aria-hidden="true">
+        <defs><clipPath id="mark"><path d="M36 3 L68 21.5 L68 58.5 L36 77 L4 58.5 L4 21.5 Z"/></clipPath></defs>
+        <g clip-path="url(#mark)"><path d="M0 40 C 12 34, 24 46, 36 40 S 60 34, 72 40 L 72 80 L 0 80 Z" fill="#ffc22e"/></g>
+        <path d="M36 3 L68 21.5 L68 58.5 L36 77 L4 58.5 L4 21.5 Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/>
+      </svg>
+      <b>buzz pool</b>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="./" aria-current="page">Hives</a>
+      <a href="#why">Why</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Pool sats with your community</p>
+    <h1>Fund the AI commons.<br><em>Grow open AI.</em></h1>
+    <p class="lead">Buzz Pool lets a community pool sats in a shared treasury, called a hive, and spend them on AI from independent providers running open models. Each job pays only for the tokens it used, and whatever is left goes back to the hive.</p>
+    <div class="ctas">
+      <a class="button" href="#find">Find a hive</a>
+      <a class="button ghost" href="#how">How it works</a>
+    </div>
+    <div class="stats" id="stats" aria-live="polite"></div>
+  </section>
+
+  <section class="band wrap" id="why">
+    <div class="section-head">
+      <h2>Pooling money is easy. Trusting the pot is the hard part.</h2>
+      <p>Group funds usually come down to one treasurer, one card on file or a stack of prepaid credits. A hive runs on rules that hold no matter who hosts it, so everyone around it can see what their sats did.</p>
+    </div>
+    <div class="roles">
+      <div class="role">
+        <span class="who">Members</span>
+        <h3>Back the work you care about</h3>
+        <p>Chip in any amount to the hives whose purpose you share, and see where their treasury's sats went, job by job.</p>
+      </div>
+      <div class="role">
+        <span class="who">The treasury</span>
+        <h3>Spending follows the hive's rules</h3>
+        <p>A hive's treasury funds only what the hive approved, every job has a cap, and a provider is paid only what the signed receipts add up to.</p>
+      </div>
+      <div class="role">
+        <span class="who">Providers</span>
+        <h3>Get paid per token, in bitcoin</h3>
+        <p>Run an open model, serve any hive that accepts your price, and earn exactly what its signed receipts add up to. Cash out over Lightning whenever you like.</p>
+      </div>
+      <div class="role">
+        <span class="who">Anyone</span>
+        <h3>Check every figure yourself</h3>
+        <p>Balances, contributions and payouts are read from bitcoin outputs anyone can look up, and every hive listed here is signed with its treasury's own keys.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap" id="how">
+    <div class="section-head">
+      <h2>How a hive buys AI, end to end</h2>
+      <p>The Buzz server runs the hive, MeshLLM does the AI work on the provider's machines, and every sat in between sits in bitcoin contracts.</p>
+    </div>
+    <figure class="map">
+      <div class="canvas">
+      <svg viewBox="0 0 1200 730" role="img" aria-label="Members chip in to the hive's treasury, a bitcoin contract. The Buzz server asks a provider for a quote over Nostr, the hive approves a job and its treasury funds an escrow, the hive's agent uses the provider's MeshLLM through a metering sidecar and signs a receipt per answer, the provider claims the receipted sats from the escrow while the rest returns to the treasury, and the provider can cash out over Lightning.">
+      <defs>
+      <marker id="m-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="m-head-msg" d="M0,0 L10,5 L0,10 Z"/></marker>
+      <marker id="m-sats" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="m-head-money" d="M0,0 L10,5 L0,10 Z"/></marker>
+      </defs>
+
+      <!-- Legend -->
+      <line class="m-money" x1="30" y1="44" x2="70" y2="44" marker-end="url(#m-sats)"/>
+      <text class="m-t-edge" x="82" y="48">sats move</text>
+      <line class="m-msg" x1="30" y1="72" x2="70" y2="72" marker-end="url(#m-arrow)"/>
+      <text class="m-t-edge" x="82" y="76">messages and signatures</text>
+
+      <!-- Zones -->
+      <rect class="m-zone" x="225" y="120" width="345" height="305" rx="18"/>
+      <text class="m-t-zone" x="243" y="143">BUZZ SERVER</text>
+      <rect class="m-zone" x="815" y="120" width="370" height="305" rx="18"/>
+      <text class="m-t-zone" x="1167" y="143" text-anchor="end">PROVIDER'S MACHINE</text>
+      <rect class="m-zone-ark" x="225" y="480" width="785" height="205" rx="18"/>
+      <text class="m-t-zone" x="243" y="503">BITCOIN</text>
+
+      <!-- Members and pages -->
+      <rect class="m-node" x="30" y="155" width="160" height="60" rx="12"/>
+      <text class="m-t-title" x="44" y="180">Members</text>
+      <text class="m-t-sub" x="44" y="198">anyone who chips in</text>
+
+      <rect class="m-node" x="240" y="160" width="150" height="60" rx="12"/>
+      <text class="m-t-title" x="254" y="185">Hive pages</text>
+      <text class="m-t-sub" x="254" y="203">directory · each hive</text>
+
+      <rect class="m-node" x="405" y="160" width="150" height="60" rx="12"/>
+      <text class="m-t-title" x="419" y="185">Coordinator</text>
+      <text class="m-t-sub" x="419" y="203">jobs · claim desk</text>
+
+      <rect class="m-node" x="240" y="255" width="150" height="60" rx="12"/>
+      <text class="m-t-title" x="254" y="280">Approvals</text>
+      <text class="m-t-sub" x="254" y="298">the hive's signers</text>
+
+      <rect class="m-node" x="405" y="350" width="150" height="60" rx="12"/>
+      <text class="m-t-title" x="419" y="375">Hive's agent</text>
+      <text class="m-t-sub" x="419" y="393">signs receipts</text>
+
+      <!-- Nostr -->
+      <rect class="m-node" x="610" y="40" width="160" height="56" rx="12"/>
+      <text class="m-t-title" x="624" y="64">Nostr relays</text>
+      <text class="m-t-sub" x="624" y="82">provider cards · quotes</text>
+
+      <!-- Provider -->
+      <rect class="m-node" x="835" y="160" width="160" height="60" rx="12"/>
+      <text class="m-t-title" x="849" y="185">Solver</text>
+      <text class="m-t-sub" x="849" y="203">prices each job</text>
+
+      <rect class="m-node" x="835" y="255" width="160" height="60" rx="12"/>
+      <text class="m-t-title" x="849" y="280">Claim daemon</text>
+      <text class="m-t-sub" x="849" y="298">collects payment</text>
+
+      <rect class="m-node" x="835" y="350" width="160" height="60" rx="12"/>
+      <text class="m-t-title" x="849" y="375">Metering sidecar</text>
+      <text class="m-t-sub" x="849" y="393">counts the tokens</text>
+
+      <rect class="m-node-mesh" x="1015" y="160" width="155" height="250" rx="14"/>
+      <text class="m-t-mesh" x="1031" y="189">MeshLLM</text>
+      <text class="m-t-mesh-sub" x="1031" y="208">open models on</text>
+      <text class="m-t-mesh-sub" x="1031" y="223">pooled GPUs, one</text>
+      <text class="m-t-mesh-sub" x="1031" y="238">OpenAI-style API</text>
+      <line class="m-gpu-link" x1="1092" y1="280" x2="1092" y2="296"/>
+      <line class="m-gpu-link" x1="1092" y1="324" x2="1092" y2="340"/>
+      <rect class="m-gpu" x="1031" y="252" width="122" height="28" rx="6"/>
+      <text class="m-t-gpu" x="1043" y="270">machine · GPU</text>
+      <rect class="m-gpu" x="1031" y="296" width="122" height="28" rx="6"/>
+      <text class="m-t-gpu" x="1043" y="314">machine · GPU</text>
+      <rect class="m-gpu" x="1031" y="340" width="122" height="28" rx="6"/>
+      <text class="m-t-gpu" x="1043" y="358">machine · GPU</text>
+      <text class="m-t-mesh-sub" x="1031" y="393">runs where it fits</text>
+
+      <!-- Bitcoin band -->
+      <rect class="m-node" x="30" y="515" width="160" height="60" rx="12"/>
+      <text class="m-t-title" x="44" y="540">Lightning address</text>
+      <text class="m-t-sub" x="44" y="558">or straight from a wallet</text>
+
+      <rect class="m-node" x="255" y="515" width="160" height="60" rx="12"/>
+      <text class="m-t-title" x="269" y="540">Treasury</text>
+      <text class="m-t-sub" x="269" y="558">the hive's sats</text>
+
+      <rect class="m-node" x="520" y="515" width="160" height="60" rx="12"/>
+      <text class="m-t-title" x="534" y="540">Job escrow</text>
+      <text class="m-t-sub" x="534" y="558">one per job, capped</text>
+
+      <rect class="m-node" x="790" y="515" width="160" height="60" rx="12"/>
+      <text class="m-t-title" x="804" y="540">Provider wallet</text>
+      <text class="m-t-sub" x="804" y="558">paid per receipt</text>
+
+      <rect class="m-node" x="1040" y="515" width="145" height="60" rx="12"/>
+      <text class="m-t-title" x="1054" y="540">Lightning</text>
+      <text class="m-t-sub" x="1054" y="558">cash out anywhere</text>
+
+      <rect class="m-node" x="255" y="617" width="735" height="50" rx="12"/>
+      <text class="m-t-title" x="269" y="638">Arkade</text>
+      <text class="m-t-sub" x="269" y="655">co-signs a spend only if the contract allows it</text>
+
+
+      <text class="m-t-foot" x="617" y="712" text-anchor="middle">Every coin in this band is a bitcoin output anyone can look up</text>
+
+      <!-- 1 Chip in -->
+      <line class="m-msg" x1="190" y1="190" x2="238" y2="190" marker-end="url(#m-arrow)"/>
+      <line class="m-money" x1="110" y1="215" x2="110" y2="511" marker-end="url(#m-sats)"/>
+      <text class="m-t-edge" x="124" y="404">chip in</text>
+      <line class="m-money" x1="190" y1="545" x2="251" y2="545" marker-end="url(#m-sats)"/>
+      <circle class="m-badge" cx="110" cy="360" r="11"/>
+      <text class="m-t-badge" x="110" y="364" text-anchor="middle">1</text>
+
+      <!-- 2 Quote over Nostr -->
+      <path class="m-msg" d="M480 158 V68 H606" marker-start="url(#m-arrow)" marker-end="url(#m-arrow)"/>
+      <text class="m-t-edge" x="543" y="60" text-anchor="middle">request</text>
+      <path class="m-msg" d="M774 68 H915 V158" marker-start="url(#m-arrow)" marker-end="url(#m-arrow)"/>
+      <text class="m-t-edge" x="844" y="60" text-anchor="middle">signed quote</text>
+      <circle class="m-badge" cx="480" cy="112" r="11"/>
+      <text class="m-t-badge" x="480" y="116" text-anchor="middle">2</text>
+
+      <!-- 3 Fund the job -->
+      <line class="m-msg" x1="315" y1="315" x2="315" y2="511" marker-end="url(#m-arrow)"/>
+      <text class="m-t-edge" x="327" y="452">approve</text>
+      <line class="m-money" x1="415" y1="545" x2="516" y2="545" marker-end="url(#m-sats)"/>
+      <text class="m-t-edge" x="467" y="536" text-anchor="middle">the cap</text>
+      <circle class="m-badge" cx="315" cy="420" r="11"/>
+      <text class="m-t-badge" x="315" y="424" text-anchor="middle">3</text>
+
+      <!-- 4 Do the work -->
+      <line class="m-msg" x1="555" y1="370" x2="831" y2="370" marker-end="url(#m-arrow)"/>
+      <text class="m-t-edge" x="750" y="362" text-anchor="middle">request · signed receipt</text>
+      <line class="m-msg" x1="835" y1="392" x2="559" y2="392" marker-end="url(#m-arrow)"/>
+      <text class="m-t-edge" x="750" y="411" text-anchor="middle">answer · token count</text>
+      <line class="m-msg" x1="995" y1="388" x2="1011" y2="388" marker-start="url(#m-arrow)" marker-end="url(#m-arrow)"/>
+      <circle class="m-badge" cx="582" cy="381" r="11"/>
+      <text class="m-t-badge" x="582" y="385" text-anchor="middle">4</text>
+
+      <!-- 5 Get paid -->
+      <path class="m-msg" d="M833 285 H660 V511" marker-end="url(#m-arrow)"/>
+      <text class="m-t-edge" x="747" y="277" text-anchor="middle">claim with receipts</text>
+      <line class="m-money" x1="680" y1="545" x2="786" y2="545" marker-end="url(#m-sats)"/>
+      <text class="m-t-edge" x="733" y="536" text-anchor="middle">receipted sats</text>
+      <path class="m-money" d="M560 575 V597 H335 V579" marker-end="url(#m-sats)"/>
+      <text class="m-t-edge" x="447" y="592" text-anchor="middle">the rest comes back</text>
+      <circle class="m-badge" cx="660" cy="450" r="11"/>
+      <text class="m-t-badge" x="660" y="454" text-anchor="middle">5</text>
+
+      <!-- 6 Cash out -->
+      <line class="m-money" x1="950" y1="545" x2="1036" y2="545" marker-end="url(#m-sats)"/>
+      <circle class="m-badge" cx="993" cy="545" r="11"/>
+      <text class="m-t-badge" x="993" y="549" text-anchor="middle">6</text>
+      </svg>
+      </div>
+      <figcaption>Sats only ever sit in bitcoin contracts: the treasury, one escrow per job and each provider's wallet. The Buzz server and MeshLLM exchange messages and signatures, and the contracts decide what those signatures can move.</figcaption>
+    </figure>
+    <ol class="steps six">
+      <li>
+        <span class="num" aria-hidden="true">1</span>
+        <h3>Chip in</h3>
+        <p>Members pay the hive's Lightning address, which lands in the treasury as a swap, or send straight from a wallet. A contribution counts once the coin is seen.</p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">2</span>
+        <h3>Ask for a quote</h3>
+        <p>The coordinator asks a provider's solver over Nostr. The provider answers with a signed quote: model, price per token, cap and deadline.</p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">3</span>
+        <h3>Fund the job</h3>
+        <p>The hive approves the job, and the treasury moves exactly the cap into an escrow built from that quote.</p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">4</span>
+        <h3>Do the work</h3>
+        <p>The hive's agent sends requests through the provider's sidecar to MeshLLM. The sidecar counts the tokens MeshLLM reports, and the agent signs a receipt for every answer.</p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">5</span>
+        <h3>Get paid</h3>
+        <p>The claim daemon presents the latest receipt. The escrow pays that amount to the provider's wallet and sends the rest back to the treasury; an unclaimed escrow returns whole at its deadline.</p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">6</span>
+        <h3>Cash out</h3>
+        <p>The provider pays any Lightning invoice from its wallet through a swap, or keeps the sats in its wallet for later.</p>
+      </li>
+    </ol>
+    <h3 class="parts-head">Who does what</h3>
+    <div class="three">
+      <div class="panel plain">
+        <h3>Buzz server</h3>
+        <p>Serves the hive pages, finds providers, coordinates jobs and runs the hive's agent. It holds no coins.</p>
+      </div>
+      <div class="panel dark">
+        <h3>MeshLLM</h3>
+        <p>Serves open models on GPUs pooled across machines, behind one OpenAI-style API. The provider's sidecar meters it from the outside; Buzz Pool never changes MeshLLM itself.</p>
+      </div>
+      <div class="panel plain">
+        <h3>Arkade</h3>
+        <p>Co-signs a spend from the treasury, an escrow or a wallet only when that contract allows it, so a signature can move only what the contract says it may.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap" id="find" aria-label="Hives on this host">
+    <div class="section-head">
+      <h2>Find a hive</h2>
+      <p>Each hive has its own purpose and its own treasury. Chip in to the ones whose work you want to see done.</p>
+    </div>
+    <div class="toolbar">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="sr">Search hives</span>
+        <input type="search" id="search" placeholder="Search by name or purpose" autocomplete="off">
+      </label>
+      <div class="pills" role="group" aria-label="Sort hives" id="sorts">
+        <button class="pill" type="button" data-sort="largest" aria-pressed="true">Largest</button>
+        <button class="pill" type="button" data-sort="delivered" aria-pressed="false">Most delivered</button>
+        <button class="pill" type="button" data-sort="name" aria-pressed="false">A to Z</button>
+      </div>
+    </div>
+    <div class="grid" id="hives"><p class="empty">Loading the hives…</p></div>
+  </section>
+
+  <section class="rules" id="rules">
+    <div class="wrap">
+      <h2>Many hives, one set of rules</h2>
+      <div class="three">
+        <div class="panel honey">
+          <h3>Each hive decides</h3>
+          <p class="bullet">Who controls its treasury, and how the jobs it opens are approved.</p>
+          <p class="bullet">Which providers and models it pays for, and the largest job it will open.</p>
+          <p class="bullet">Its name, its purpose and its own Lightning address.</p>
+        </div>
+        <div class="panel plain">
+          <h3>Every hive shares</h3>
+          <p class="bullet">The same contracts: a job pays its provider exactly what the agent's receipts say, whichever hive funds it.</p>
+          <p class="bullet">The same providers, who serve any hive that accepts their quote.</p>
+          <p class="bullet">The same audit, run the same way on any hive's records.</p>
+        </div>
+        <div class="panel dark">
+          <h3>No hive can touch another</h3>
+          <p>Each hive has its own treasury and address, and its sats move only under its own rules. Every hive listed here is signed with its treasury's own keys.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Every figure on these pages is read from bitcoin outputs anyone can check.</footer>
+
+<script>
+"use strict";
+const fmt = (n) => Number(n).toLocaleString("en-US");
+const state = { hives: [], sort: "largest", query: "" };
+
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (value === undefined || value === null || value === false) continue;
+    if (key === "class") node.className = value;
+    else if (key === "style") node.setAttribute("style", value);
+    else node.setAttribute(key, value === true ? "" : String(value));
+  }
+  for (const child of children.flat()) {
+    if (child === undefined || child === null || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+const initials = (name) => name.split(/\s+/).filter(Boolean).map((w) => [...w][0]).join("").slice(0, 2).toUpperCase() || "H";
+const pct = (part, whole) => (whole > 0 ? `${((100 * part) / whole).toFixed(1)}%` : "0%");
+
+function card(h) {
+  const body = h.listing.body;
+  const totals = h.totals || { contributedSats: 0, inEscrowSats: 0, paidSats: 0, refundedSats: 0 };
+  const held = h.balanceSats ?? 0;
+  const whole = held + totals.inEscrowSats + totals.paidSats;
+  const chip = h.halted
+    ? el("span", { class: "chip stop" }, "New jobs halted")
+    : h.error
+      ? el("span", { class: "chip quiet" }, "Figures unavailable")
+      : totals.inEscrowSats > 0
+        ? el("span", { class: "chip" }, "Jobs running")
+        : el("span", { class: "chip quiet" }, "Between jobs");
+  const flow = h.error
+    ? "This hive's figures could not be read just now."
+    : `${fmt(totals.contributedSats)} chipped in · ${fmt(totals.inEscrowSats)} on jobs · ${fmt(totals.paidSats)} delivered`;
+  const base = `h/${encodeURIComponent(h.hive)}/`;
+  return el("article", { class: "card" },
+    el("div", { class: "head" },
+      el("span", { class: "mark", "aria-hidden": "true" }, initials(body.name)),
+      el("div", {},
+        el("h2", {}, body.name),
+        body.purpose ? el("div", { class: "purpose" }, body.purpose) : null)),
+    el("div", { class: "row" },
+      el("span", { class: "balance" }, h.balanceSats === null ? "–" : fmt(held), " ", el("small", {}, "sats")),
+      chip),
+    el("div", {},
+      el("div", { class: "bar", role: "img", "aria-label": `${body.name}: ${flow}` },
+        el("span", { style: `width:${pct(held, whole)}` }),
+        el("span", { style: `width:${pct(totals.inEscrowSats, whole)}` }),
+        el("span", { style: `width:${pct(totals.paidSats, whole)}` })),
+      el("div", { class: "flow", style: "margin-top:8px" }, flow)),
+    el("dl", { class: "facts" },
+      el("div", {}, el("dt", {}, "On jobs"), el("dd", {}, `${fmt(totals.inEscrowSats)} sats`)),
+      el("div", {}, el("dt", {}, "Delivered"), el("dd", {}, `${fmt(totals.paidSats)} sats`)),
+      el("div", {}, el("dt", {}, "Came back"), el("dd", {}, `${fmt(totals.refundedSats)} sats`))),
+    el("div", { class: "actions" },
+      el("a", { class: "button", href: base }, "Open hive"),
+      h.halted ? null : el("a", { class: "button ghost", href: `${base}#chip-in` }, "Chip in")));
+}
+
+function render() {
+  const grid = document.getElementById("hives");
+  const query = state.query.trim().toLowerCase();
+  const shown = state.hives
+    .filter((h) => !query || `${h.listing.body.name} ${h.listing.body.purpose}`.toLowerCase().includes(query))
+    .sort((a, b) =>
+      state.sort === "name"
+        ? a.listing.body.name.localeCompare(b.listing.body.name)
+        : state.sort === "delivered"
+          ? (b.totals?.paidSats ?? 0) - (a.totals?.paidSats ?? 0)
+          : (b.balanceSats ?? 0) - (a.balanceSats ?? 0));
+  grid.replaceChildren(...(shown.length
+    ? shown.map(card)
+    : [el("p", { class: "empty" }, state.hives.length ? "No hive matches that search." : "No hives on this host yet.")]));
+  const sum = (f) => state.hives.reduce((n, h) => n + (f(h) ?? 0), 0);
+  document.getElementById("stats").replaceChildren(
+    el("div", { class: "stat" }, el("b", {}, fmt(state.hives.length)), el("span", {}, state.hives.length === 1 ? "hive" : "hives")),
+    el("div", { class: "stat" }, el("b", {}, fmt(sum((h) => h.balanceSats))), el("span", {}, "sats held across them")),
+    el("div", { class: "stat" }, el("b", {}, fmt(sum((h) => h.totals?.inEscrowSats))), el("span", {}, "sats out on jobs")),
+    el("div", { class: "stat" }, el("b", {}, fmt(sum((h) => h.totals?.paidSats))), el("span", {}, "sats delivered to providers")));
+}
+
+async function load() {
+  try {
+    const response = await fetch("api/hives", { cache: "no-store" });
+    if (!response.ok) throw new Error(String(response.status));
+    state.hives = (await response.json()).hives;
+    render();
+  } catch {
+    if (!state.hives.length)
+      document.getElementById("hives").replaceChildren(el("p", { class: "empty" }, "The host did not answer. Trying again shortly."));
+  }
+}
+
+document.getElementById("sorts").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-sort]");
+  if (!button) return;
+  state.sort = button.dataset.sort;
+  for (const b of document.querySelectorAll("#sorts button")) b.setAttribute("aria-pressed", String(b === button));
+  render();
+});
+document.getElementById("search").addEventListener("input", (event) => {
+  state.query = event.target.value;
+  render();
+});
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>

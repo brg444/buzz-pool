@@ -1,0 +1,21 @@
+{
+  "name": "@buzz-pool/pool",
+  "version": "4.0.0-dev",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@arkade-os/swap": "0.0.24",
+    "@buzz-pool/ark": "workspace:*",
+    "@buzz-pool/executor": "workspace:*",
+    "@buzz-pool/kit": "workspace:*",
+    "@buzz-pool/protocol": "workspace:*",
+    "@buzz-pool/steward": "workspace:*",
+    "@noble/curves": "2.0.1",
+    "@noble/hashes": "2.0.1",
+    "@scure/btc-signer": "2.0.1",
+    "nostr-tools": "2.25.2"
+  }
+}

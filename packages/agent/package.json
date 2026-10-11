@@ -1,0 +1,14 @@
+{
+  "name": "@buzz-pool/agent",
+  "version": "4.0.0-dev",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@buzz-pool/kit": "workspace:*",
+    "@buzz-pool/protocol": "workspace:*",
+    "@noble/curves": "2.0.1"
+  }
+}
